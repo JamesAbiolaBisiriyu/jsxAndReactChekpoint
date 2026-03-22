@@ -1,0 +1,113 @@
+:root {
+  --bg-1: #f8f6f0;
+  --bg-2: #dff3ee;
+  --ink: #2a2a2a;
+  --accent: #0f766e;
+  --accent-2: #f97316;
+  --card-bg: #fffdf8;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at 15% 25%,
+      rgba(249, 115, 22, 0.15),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 10%,
+      rgba(15, 118, 110, 0.2),
+      transparent 30%
+    ),
+    linear-gradient(135deg, var(--bg-1), var(--bg-2));
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+.product-card-wrap {
+  width: min(100%, 500px);
+  animation: rise-in 700ms ease-out both;
+}
+
+.product-card {
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--card-bg);
+}
+
+.image-frame {
+  padding: 16px;
+  background: linear-gradient(
+    145deg,
+    rgba(15, 118, 110, 0.15),
+    rgba(249, 115, 22, 0.16)
+  );
+}
+
+.product-image {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+}
+
+.product-name {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.product-price {
+  margin: 10px 0 12px;
+  color: var(--accent);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.product-description {
+  margin: 0;
+  line-height: 1.6;
+  color: #4b4b4b;
+}
+
+.greeting-wrap {
+  text-align: center;
+  margin-top: 16px;
+}
+
+.greeting-text {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent-2);
+}
+
+.profile-image {
+  margin-top: 12px;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ffffff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 575px) {
+  .product-image {
+    height: 220px;
+  }
+}
